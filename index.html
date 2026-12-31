@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Spesial Pergantian Tahun 2027, Sayang! 💖</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15rem;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 0.02em;
+        }
+
+        /* Latar Belakang Solid Gradien Lembut (Ringan, tanpa animasi berat) */
+        .bg-animated {
+            background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #ffdbe8 100%);
+        }
+
+        /* Mode kejutan (Rose Gelap Elegan agar kembang api kontras) */
+        .bg-party {
+            background: linear-gradient(135deg, #2d1421 0%, #4a1932 50%, #24101b 100%);
+            transition: background 0.8s ease;
+        }
+
+        /* Efek Hati Mengambang Minimalis & Ringan */
+        .floating-hearts-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            user-select: none;
+            will-change: transform, opacity;
+            animation: floatUpHeart linear infinite;
+        }
+
+        @keyframes floatUpHeart {
+            0% { transform: translateY(0) scale(0.9); opacity: 0; }
+            15% { opacity: 0.45; }
+            85% { opacity: 0.35; }
+            100% { transform: translateY(-110vh) scale(1.05); opacity: 0; }
+        }
+
+        /* Animasi Latar Belakang Gradien Lembut (Soft Pink Pastel) */
+        .bg-animated {
+            background: linear-gradient(-45deg, #ffd6e8, #ffecf2, #ffc2d9, #ffe0ec);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animasi untuk mode kejutan (Rose Velvet Romantis agar kembang api kontras) */
+        .bg-party {
+            background: linear-gradient(-45deg, #4a1530, #7a1f47, #5c193a, #3d0f27);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            transition: background 1s ease-in-out;
+        }
+
+        /* Efek Hati (Lope-lope) Mengambang di Latar Belakang */
+        .floating-hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -60px;
+            opacity: 0;
+            user-select: none;
+            animation: floatUpHeart linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(244, 63, 94, 0.25));
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(25px) rotate(12deg) scale(1);
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(-20px) rotate(-15deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Transisi kartu slide */
+        .card-transition {
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-hidden-left {
+            opacity: 0;
+            transform: translateX(-40px) scale(0.95);
+            pointer-events: none;
+        }
+
+        .card-hidden-right {
+            opacity: 0;
+            transform: translateX(40px) scale(0.95);
+            pointer-events: none;
+        }
+
+        .card-visible {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Animasi Emoticon Bergerak */
+        @keyframes bounceCustom {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-12deg); }
+            50% { transform: rotate(12deg); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.22); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.18); }
+            60% { transform: scale(1); }
+        }
+
+        .anim-bounce { animation: bounceCustom 2s infinite ease-in-out; }
+        .anim-wiggle { animation: wiggle 1.5s infinite ease-in-out; }
+        .anim-float { animation: floatSlow 3s infinite ease-in-out; }
+        .anim-spin { animation: spinSlow 6s infinite linear; }
+        .anim-heartbeat { animation: heartbeat 1.4s infinite ease-in-out; }
+
+        /* Delay variasi agar gerakan terlihat alami */
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+
+        /* Canvas untuk Kembang Api & Konfeti */
+        #celebration-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Kartu Solid Minimalis (Tanpa blur/transparan berat) */
+        .glass-card {
+            background: #fff5f7;
+            border: 1px solid #fecdd3;
+            box-shadow: 0 12px 32px -8px rgba(190, 18, 60, 0.12);
+        }
+
+        .glass-card-dark {
+            background: #3d182b;
+            border: 1px solid #831843;
+            box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Gaya Loading Screen 10 Detik */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loading-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body id="page-body" class="bg-animated min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 relative select-none">
+
+    <!-- Loading Screen 10 Detik Menuju 2027 -->
+    <div id="loading-screen" class="bg-animated p-6">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 w-full max-w-sm text-center shadow-2xl border border-white/80">
+            <div class="text-5xl mb-4 anim-heartbeat inline-block">✨</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-rose-900 mb-2">
+                Sebentar ya
+            </h2>
+            <p class="text-rose-800/85 text-sm sm:text-base mb-6 font-medium">
+                Menjelang 2027, ada sedikit pesan yang ingin aku sampaikan buat kamu.
+            </p>
+            <!-- Angka Hitung Mundur -->
+            <div class="font-display text-5xl font-bold text-rose-500 mb-4 tabular-nums" id="countdown-number">
+                10
+            </div>
+            <!-- Bar Progres -->
+            <div class="w-full h-3.5 bg-white/70 rounded-full overflow-hidden shadow-inner mb-3">
+                <div id="loading-bar" class="h-full bg-gradient-to-r from-rose-500 via-pink-400 to-rose-400 rounded-full transition-all duration-1000 ease-linear" style="width: 0%;"></div>
+            </div>
+            <p id="loading-status" class="text-xs sm:text-sm text-rose-700/80 font-medium">
+                Menyiapkan halaman...
+            </p>
+        </div>
+    </div>
+
+    <!-- Latar Belakang Animasi Hati (Lope-lope) Mengambang -->
+    <div id="floating-hearts-bg" class="floating-hearts-bg"></div>
+
+    <!-- Canvas untuk efek petasan/kembang api & konfeti berbentuk hati -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-20 w-full max-w-md mx-auto">
+
+        <!-- Indikator Progres (Titik-titik di atas) -->
+        <div id="progress-container" class="flex justify-center items-center gap-2.5 mb-6">
+            <!-- Titik progres akan di-generate lewat JavaScript -->
+        </div>
+
+        <!-- Area Kartu Pesan -->
+        <div id="card-wrapper" class="relative w-full min-h-[380px] flex items-center justify-center">
+            
+            <!-- Kartu akan dirender / diperbarui secara dinamis di sini -->
+            <div id="message-card" class="glass-card card-transition card-visible w-full rounded-3xl p-7 sm:p-9 shadow-2xl text-center flex flex-col items-center justify-between min-h-[380px]">
+                
+                <!-- Bagian Ikon/Emoticon Atas -->
+                <div class="mt-2 mb-4">
+                    <span id="card-emoji" class="text-6xl sm:text-7xl inline-block anim-heartbeat">🥰</span>
+                </div>
+
+                <!-- Bagian Teks Pesan -->
+                <div class="space-y-3 my-auto">
+                    <h2 id="card-title" class="font-display text-2xl sm:text-3xl font-bold text-rose-900 tracking-tight">
+                        Hai
+                    </h2>
+                    <p id="card-text" class="text-rose-800/90 text-base sm:text-lg leading-relaxed font-medium">
+                        Enggak terasa kita sudah sampai di akhir 2026. Ada beberapa hal yang ingin aku sampaikan sebelum kita masuk ke tahun yang baru.
+                    </p>
+                </div>
+
+                <!-- Tombol Navigasi -->
+                <div id="card-actions" class="w-full mt-8 flex items-center justify-center gap-3">
+                    <!-- Tombol Sebelumnya (sembunyi di halaman pertama) -->
+                    <button id="prev-btn" onclick="prevSlide()" class="hidden px-5 py-3.5 rounded-2xl bg-white/70 hover:bg-white text-rose-700 font-semibold transition active:scale-95 text-sm sm:text-base shadow-sm">
+                        ← Kembali
+                    </button>
+
+                    <!-- Tombol Lanjut / Buka Kejutan -->
+                    <button id="next-btn" onclick="nextSlide()" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:from-rose-600 hover:to-pink-600 text-white font-bold shadow-lg shadow-rose-500/30 transition transform hover:-translate-y-0.5 active:scale-95 text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span>Lanjut</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tampilan Layar Kejutan Akhir (Awalnya disembunyikan) -->
+        <div id="surprise-screen" class="hidden w-full text-center flex flex-col items-center justify-center space-y-6 transition-all duration-700">
+            
+            <!-- Barisan Emoticon Cinta & Berpelukan Bergerak -->
+            <div class="flex items-center justify-center gap-3 sm:gap-5 text-5xl sm:text-6xl my-2">
+                <span class="inline-block anim-wiggle">🤗</span>
+                <span class="inline-block anim-heartbeat delay-1">💖</span>
+                <span class="inline-block anim-bounce delay-2">💕</span>
+                <span class="inline-block anim-wiggle delay-3">😘</span>
+                <span class="inline-block anim-float delay-4">🌹</span>
+            </div>
+
+            <!-- Kartu Ucapan Utama Solid Rose Minimalis -->
+            <div class="glass-card-dark w-full rounded-3xl p-8 sm:p-10 text-center">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-rose-100 mb-4">
+                    Selamat Tahun Baru 2027
+                </h1>
+                <p class="text-rose-50 text-base sm:text-lg font-medium leading-relaxed mb-6">
+                    Di tahun 2027 ini, doaku sederhana saja. Semoga kita selalu diberi kesehatan, ketenangan, dan kesabaran dalam menghadapi apa pun. Semoga hubungan ini terus tumbuh jadi lebih dewasa, saling mengerti, dan selalu jadi tempat paling nyaman buat kita berdua pulang. Terima kasih sudah tetap memilih berjalan bersamaku.
+                </p>
+                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-500/30 border border-pink-200/40 text-pink-100 text-sm sm:text-base font-semibold mb-2">
+                    <span>Aamiin. Semoga kita selalu baik-baik saja di tahun yang baru.</span>
+                </div>
+            </div>
+
+            <!-- Tombol Interaksi di Layar Kejutan -->
+            <div class="flex flex-col sm:flex-row gap-3 w-full justify-center pt-2">
+                <button onclick="launchMoreFireworks()" class="py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-orange-400 hover:from-rose-500 hover:to-pink-600 text-white font-bold shadow-lg shadow-rose-500/40 transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                    <span>🎆</span>
+                    <span>Nyalakan Kembang Api</span>
+                </button>
+                <button onclick="restartCard()" class="py-3.5 px-6 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-semibold backdrop-blur-md border border-pink-200/30 transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                    <span>🔄</span>
+                    <span>Baca Ulang</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer kecil -->
+        <p id="footer-note" class="text-center text-rose-700/75 text-xs sm:text-sm mt-6 font-medium">
+            Dari aku, untuk kamu.
+        </p>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // EFEK SUARA (TONE.JS - RINGAN & TANPA URL)
+        // ==========================================
+        let audioEnabled = false;
+        let tickSynth, fireworkSynth, chimeSynth;
+
+        function initAudioSynths() {
+            if (tickSynth) return;
+            // Suara detik lembut untuk loading screen
+            tickSynth = new Tone.MembraneSynth({
+                pitchDecay: 0.02,
+                octaves: 2,
+                envelope: { attack: 0.001, decay: 0.08, sustain: 0, release: 0.02 }
+            }).toDestination();
+            tickSynth.volume.value = -10;
+
+            // Suara ledakan kembang api lembut
+            fireworkSynth = new Tone.NoiseSynth({
+                noise: { type: 'pink' },
+                envelope: { attack: 0.005, decay: 0.25, sustain: 0, release: 0.1 }
+            }).toDestination();
+            fireworkSynth.volume.value = -12;
+
+            // Suara dentingan hangat saat kejutan dibuka
+            chimeSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'triangle' },
+                envelope: { attack: 0.02, decay: 0.6, sustain: 0.1, release: 1.2 }
+            }).toDestination();
+            chimeSynth.volume.value = -8;
+        }
+
+        async function enableAudio() {
+            try {
+                await Tone.start();
+                initAudioSynths();
+                audioEnabled = true;
+                const btnText = document.getElementById('sound-toggle-text');
+                if (btnText) btnText.textContent = 'Suara Aktif';
+            } catch (e) {
+                console.log('Audio belum bisa diaktifkan:', e);
+            }
+        }
+
+        function playTickSound() {
+            if (!audioEnabled || !tickSynth) return;
+            tickSynth.triggerAttackRelease('C4', '32n');
+        }
+
+        function playFireworkSound() {
+            if (!audioEnabled || !fireworkSynth) return;
+            fireworkSynth.triggerAttackRelease('8n');
+        }
+
+        function playSurpriseChime() {
+            if (!audioEnabled || !chimeSynth) return;
+            const now = Tone.now();
+            chimeSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'B4'], '2n', now);
+            chimeSynth.triggerAttackRelease(['D4', 'F#4', 'A4', 'C#5'], '2n', now + 0.35);
+            chimeSynth.triggerAttackRelease(['G4', 'B4', 'D5'], '1n', now + 0.7);
+        }
+
+        // ==========================================
+        // LOADING SCREEN 10 DETIK
+        // ==========================================
+        function startLoadingScreen() {
+            const loadingScreen = document.getElementById('loading-screen');
+            const countdownEl = document.getElementById('countdown-number');
+            const loadingBar = document.getElementById('loading-bar');
+            const statusEl = document.getElementById('loading-status');
+
+            // Langsung coba aktifkan audio saat halaman dibuka
+            enableAudio();
+            // Cadangan: jika browser memblokir autoplay, langsung aktifkan di klik/sentuhan pertama
+            const autoUnlock = () => {
+                if (!audioEnabled) enableAudio();
+                document.removeEventListener('click', autoUnlock);
+                document.removeEventListener('touchstart', autoUnlock);
+            };
+            document.addEventListener('click', autoUnlock, { once: true });
+            document.addEventListener('touchstart', autoUnlock, { once: true });
+
+            const totalSeconds = 10;
+            let remaining = totalSeconds;
+
+            const statusMessages = [
+                "Menyiapkan halaman...",
+                "Mengingat semua yang kita lewati di 2026...",
+                "Menulis sedikit harapan untuk 2027...",
+                "Sudah hampir siap..."
+            ];
+
+            // Set progres awal sedikit agar langsung terlihat bergerak
+            setTimeout(() => {
+                loadingBar.style.width = `${((totalSeconds - remaining + 1) / totalSeconds) * 100}%`;
+            }, 50);
+
+            const timer = setInterval(() => {
+                remaining--;
+                if (remaining > 0) {
+                    countdownEl.textContent = remaining;
+                    playTickSound();
+                    const progress = ((totalSeconds - remaining + 1) / totalSeconds) * 100;
+                    loadingBar.style.width = `${Math.min(progress, 100)}%`;
+
+                    // Ganti teks status secara berkala
+                    if (remaining === 7) statusEl.textContent = statusMessages[1];
+                    if (remaining === 4) statusEl.textContent = statusMessages[2];
+                    if (remaining === 2) statusEl.textContent = statusMessages[3];
+                } else {
+                    clearInterval(timer);
+                    countdownEl.textContent = "0";
+                    loadingBar.style.width = "100%";
+                    statusEl.textContent = "Selamat membaca.";
+
+                    setTimeout(() => {
+                        loadingScreen.classList.add('fade-out');
+                    }, 400);
+                }
+            }, 1000);
+        }
+        startLoadingScreen();
+
+        // ==========================================
+        // DATA PESAN ROMANTIS (Pergantian Tahun 2027)
+        // ==========================================
+        const messages = [
+            {
+                emoji: "✨",
+                emojiAnim: "anim-heartbeat",
+                title: "Hai",
+                text: "Enggak terasa kita sudah sampai di akhir tahun 2026. Ada beberapa hal yang ingin aku sampaikan sebelum kita masuk ke tahun yang baru.",
+                btnText: "Lanjut"
+            },
+            {
+                emoji: "🤍",
+                emojiAnim: "anim-float",
+                title: "Terima Kasih untuk 2026",
+                text: "Terima kasih sudah mau bertahan, sabar menghadapi kurangku, dan tetap ada di sampingku di hari-hari yang tidak mudah. Kehadiranmu berarti banyak buat aku.",
+                btnText: "Lanjut"
+            },
+            {
+                emoji: "🤗",
+                emojiAnim: "anim-wiggle",
+                title: "Maaf untuk Segala Kurangku",
+                text: "Maaf kalau selama setahun ini ada sikap atau kata-kataku yang sempat bikin kamu kecewa atau lelah. Di tahun yang baru, aku ingin belajar memperlakukanmu dengan lebih baik lagi.",
+                btnText: "Lanjut"
+            },
+            {
+                emoji: "🌙",
+                emojiAnim: "anim-heartbeat",
+                title: "Melangkah ke 2027",
+                text: "Aku enggak tahu persis apa yang akan kita hadapi ke depan. Tapi selama dijalani bareng kamu, rasanya semuanya bakal jauh lebih ringan.",
+                btnText: "Lanjut"
+            },
+            {
+                emoji: "🤲",
+                emojiAnim: "anim-wiggle",
+                title: "Satu Doa untuk Kita",
+                text: "Di bagian terakhir ini ada doa yang aku tulis khusus untuk hubungan kita di 2027. Coba dibuka ya.",
+                btnText: "Buka Pesan Terakhir",
+                isLast: true
+            }
+        ];
+
+        // State aplikasi
+        let currentIndex = 0;
+        let isAnimating = false;
+        let isSurpriseActive = false;
+
+        // Elemen DOM
+        const pageBody = document.getElementById('page-body');
+        const progressContainer = document.getElementById('progress-container');
+        const cardWrapper = document.getElementById('card-wrapper');
+        const messageCard = document.getElementById('message-card');
+        const cardEmoji = document.getElementById('card-emoji');
+        const cardTitle = document.getElementById('card-title');
+        const cardText = document.getElementById('card-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const surpriseScreen = document.getElementById('surprise-screen');
+        const footerNote = document.getElementById('footer-note');
+
+        // ==========================================
+        // FUNGSI NAVIGASI & PROGRES
+        // ==========================================
+        function renderProgressDots() {
+            progressContainer.innerHTML = '';
+            messages.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = `h-2.5 rounded-full transition-all duration-300 ${
+                    idx === currentIndex 
+                        ? 'w-8 bg-gradient-to-r from-rose-500 to-pink-400 shadow-sm' 
+                        : idx < currentIndex 
+                            ? 'w-2.5 bg-rose-400' 
+                            : 'w-2.5 bg-white/80'
+                }`;
+                progressContainer.appendChild(dot);
+            });
+        }
+
+        function updateCardContent(index) {
+            const data = messages[index];
+            cardEmoji.textContent = data.emoji;
+            cardEmoji.className = `text-6xl sm:text-7xl inline-block ${data.emojiAnim}`;
+            cardTitle.textContent = data.title;
+            cardText.textContent = data.text;
+
+            // Tampilkan / sembunyikan tombol Kembali
+            if (index === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            // Update teks & warna tombol Lanjut
+            if (data.isLast) {
+                nextBtn.innerHTML = `<span>${data.btnText}</span>`;
+                nextBtn.className = "flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-orange-400 hover:from-rose-600 hover:to-pink-600 text-white font-bold shadow-lg shadow-rose-500/40 transition transform hover:-translate-y-0.5 active:scale-95 text-base sm:text-lg flex items-center justify-center gap-2";
+            } else {
+                nextBtn.innerHTML = `<span>${data.btnText}</span> <span>→</span>`;
+                nextBtn.className = "flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:from-rose-600 hover:to-pink-600 text-white font-bold shadow-lg shadow-rose-500/30 transition transform hover:-translate-y-0.5 active:scale-95 text-base sm:text-lg flex items-center justify-center gap-2";
+            }
+
+            renderProgressDots();
+        }
+
+        function nextSlide() {
+            if (isAnimating) return;
+
+            if (currentIndex < messages.length - 1) {
+                isAnimating = true;
+                // Geser keluar ke kiri
+                messageCard.classList.remove('card-visible');
+                messageCard.classList.add('card-hidden-left');
+
+                setTimeout(() => {
+                    currentIndex++;
+                    updateCardContent(currentIndex);
+                    // Siapkan masuk dari kanan
+                    messageCard.classList.remove('card-hidden-left');
+                    messageCard.classList.add('card-hidden-right');
+                    
+                    // Force reflow agar transisi berjalan
+                    void messageCard.offsetWidth;
+
+                    messageCard.classList.remove('card-hidden-right');
+                    messageCard.classList.add('card-visible');
+                    isAnimating = false;
+                }, 350);
+            } else {
+                triggerSurprise();
+            }
+        }
+
+        function prevSlide() {
+            if (isAnimating || currentIndex === 0) return;
+            isAnimating = true;
+
+            messageCard.classList.remove('card-visible');
+            messageCard.classList.add('card-hidden-right');
+
+            setTimeout(() => {
+                currentIndex--;
+                updateCardContent(currentIndex);
+                messageCard.classList.remove('card-hidden-right');
+                messageCard.classList.add('card-hidden-left');
+                
+                void messageCard.offsetWidth;
+
+                messageCard.classList.remove('card-hidden-left');
+                messageCard.classList.add('card-visible');
+                isAnimating = false;
+            }, 350);
+        }
+
+        // ==========================================
+        // MODE KEJUTAN (KEMBANG API & KONFETI)
+        // ==========================================
+        function triggerSurprise() {
+            isSurpriseActive = true;
+            if (!audioEnabled) enableAudio();
+            
+            // Sembunyikan kartu pesan & progres
+            cardWrapper.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            
+            // Ubah background jadi rose velvet romantis agar kembang api menonjol
+            pageBody.classList.remove('bg-animated');
+            pageBody.classList.add('bg-party');
+            footerNote.classList.remove('text-rose-700/75');
+            footerNote.classList.add('text-pink-100/70');
+
+            // Tampilkan layar kejutan
+            surpriseScreen.classList.remove('hidden');
+
+            // Mainkan dentingan kejutan & mulai animasi petasan
+            setTimeout(playSurpriseChime, 100);
+            startCelebration();
+        }
+
+        function restartCard() {
+            isSurpriseActive = false;
+            stopCelebration();
+
+            // Kembalikan tampilan ke awal
+            surpriseScreen.classList.add('hidden');
+            pageBody.classList.remove('bg-party');
+            pageBody.classList.add('bg-animated');
+            footerNote.classList.remove('text-pink-100/70');
+            footerNote.classList.add('text-rose-700/75');
+
+            currentIndex = 0;
+            updateCardContent(currentIndex);
+            progressContainer.classList.remove('hidden');
+            cardWrapper.classList.remove('hidden');
+            messageCard.classList.remove('card-hidden-left', 'card-hidden-right');
+            messageCard.classList.add('card-visible');
+        }
+
+        // ==========================================
+        // SISTEM HTML5 CANVAS (FIREWORKS & CONFETTI)
+        // ==========================================
+        const canvas = document.getElementById('celebration-canvas');
+        const ctx = canvas.getContext('2d');
+        let animationFrameId;
+        let fireworksInterval;
+
+        let particles = []; // Untuk ledakan kembang api
+        let confetti = [];  // Untuk konfeti berbentuk hati
+
+        const colors = [
+            '#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c1', '#ffd6e0',
+            '#ff9e80', '#ffd166', '#f472b6', '#fda4af', '#ffffff'
+        ];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Kelas Partikel Kembang Api
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.08;
+                this.friction = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.size = Math.random() * 3.5 + 1.5;
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Kelas Konfeti Berbentuk Hati
+        class ConfettiPiece {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 10 + 8;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.vy = Math.random() * 2.5 + 1.8;
+                this.vx = Math.random() * 1.6 - 0.8;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 5 - 2.5;
+            }
+
+            update() {
+                this.y += this.vy;
+                this.x += this.vx + Math.sin(this.y * 0.02) * 0.9;
+                this.rotation += this.rotationSpeed;
+
+                // Reset ke atas jika sudah lewat bawah layar
+                if (this.y > canvas.height + 24) {
+                    this.y = -24;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                const s = this.size / 2;
+                ctx.moveTo(0, s * 0.6);
+                ctx.bezierCurveTo(-s, -s * 0.2, -s, -s, 0, -s * 0.4);
+                ctx.bezierCurveTo(s, -s, s, -s * 0.2, 0, s * 0.6);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Memicu satu ledakan kembang api
+        function createFirework(x, y) {
+            const particleCount = 28; // Dioptimalkan agar mulus di 60fps
+            const baseColor = colors[Math.floor(Math.random() * colors.length)];
+            playFireworkSound();
+            for (let i = 0; i < particleCount; i++) {
+                // Campuran warna utama dan warna acak cerah
+                const pColor = Math.random() > 0.3 ? baseColor : '#ffffff';
+                particles.push(new Particle(x, y, pColor));
+            }
+        }
+
+        function launchMoreFireworks() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+                    const y = Math.random() * (canvas.height * 0.5) + canvas.height * 0.1;
+                    createFirework(x, y);
+                }, i * 250);
+            }
+        }
+
+        function animateCelebration() {
+            // Efek jejak (trail) transparan agar kembang api lebih cantik
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gambar & update konfeti
+            confetti.forEach(c => {
+                c.update();
+                c.draw();
+            });
+
+            // Gambar & update partikel kembang api
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (isSurpriseActive) {
+                animationFrameId = requestAnimationFrame(animateCelebration);
+            }
+        }
+
+        function startCelebration() {
+            particles = [];
+            confetti = [];
+
+            // Buat 32 keping konfeti berbentuk hati (ringan & tetap meriah)
+            for (let i = 0; i < 32; i++) {
+                confetti.push(new ConfettiPiece());
+            }
+
+            // Ledakan pembuka yang meriah
+            launchMoreFireworks();
+
+            // Ledakan otomatis berkala
+            fireworksInterval = setInterval(() => {
+                if (!isSurpriseActive) return;
+                const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+                const y = Math.random() * (canvas.height * 0.45) + canvas.height * 0.1;
+                createFirework(x, y);
+            }, 1100);
+
+            animateCelebration();
+        }
+
+        function stopCelebration() {
+            clearInterval(fireworksInterval);
+            cancelAnimationFrame(animationFrameId);
+            particles = [];
+            confetti = [];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Inisialisasi awal saat halaman dibuka
+        updateCardContent(0);
+    </script>
+</body>
+</html>
